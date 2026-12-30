@@ -3,34 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KamGames</title>
+<title>KamGames | Sakin ve zekice bulmaca oyunları</title>
+<meta name="description" content="KamGames, kısa molalar için sakin ve zekice bulmaca oyunları yapar. One More: Sayı Birleştirme Google Play'de, Halıdoku yakında.">
+<meta name="theme-color" content="#ff5a3c">
+<link rel="canonical" href="https://mmnaydn.github.io/">
+<link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="gorsel/simge-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mmnaydn.github.io/">
+<meta property="og:title" content="KamGames">
+<meta property="og:description" content="Kısa molalar için sakin ve zekice bulmaca oyunları. Calm, clever puzzle games for short breaks.">
+<meta property="og:image" content="https://mmnaydn.github.io/gorsel/paylasim.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="gorsel/poppins-bold.woff" as="font" type="font/woff" crossorigin>
 <style>
-  body{margin:0;background:#fff8ed;color:#29243d;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-  main{max-width:640px;margin:0 auto;padding:48px 20px}
-  h1{font-size:32px;margin:0 0 6px} .muted{color:#817b91}
-  .card{background:#fff;border-radius:18px;padding:22px;margin-top:26px;box-shadow:0 6px 18px #34234d14}
-  .card h2{margin:0 0 6px;font-size:22px}
-  a{color:#5d43c8;font-weight:700}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(gorsel/poppins-regular.woff) format("woff")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(gorsel/poppins-medium.woff) format("woff")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(gorsel/poppins-bold.woff) format("woff")}
+:root{--mercan:#ff5a3c;--petrol:#0b2b33;--beyaz:#fff;--mor:#5538c4;--cini:#0a5f67;--safran:#f6b532;--kenar:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--petrol);color:var(--petrol);font:400 18px/1.6 Poppins,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}
+h1,h2{font-weight:700;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+img,svg{display:block}
+a{color:inherit}
+.ic{max-width:1240px;margin-inline:auto;padding-inline:var(--kenar)}
+/* dil: sayfa iki dilde de tek dosya, görünmeyen dil gizlenir */
+html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+
+.giris{background:var(--mercan);overflow:hidden}
+.ust{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.ad{font-weight:700;font-size:24px;letter-spacing:-.02em;color:#fff}
+.dil{font:500 16px/1 Poppins,system-ui,sans-serif;color:var(--petrol);background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.sahne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(8px,2vw,28px) clamp(48px,7vw,96px)}
+.sahne h1{font-size:clamp(42px,6.1vw,84px);color:#fff}
+.sahne .alt{font-size:clamp(18px,1.6vw,21px);font-weight:500;margin-top:24px;max-width:30ch}
+.logo{display:block;width:100%;max-width:560px;margin-inline:auto;padding:0;border:0;background:none;color:var(--petrol);cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.logo svg{width:100%;height:auto;transform:rotate(var(--d,0deg));transition:transform .7s cubic-bezier(.5,-.25,.25,1.25)}
+.logo .ip{display:block;margin-top:10px;font-weight:500;font-size:17px;text-align:center}
+.logo .ip u{text-underline-offset:5px;text-decoration-thickness:2px}
+.logo[aria-pressed=false] .kol,.logo[aria-pressed=true] .yuz{display:none}
+
+.dugme{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:14px;background:#fff;color:var(--mor);font-weight:700;font-size:18px;text-decoration:none}
+.dugme svg{width:16px;height:18px;flex:none}
+.dugme:active{transform:translateY(2px)}
+.oyun h2{font-size:clamp(38px,4.6vw,62px);color:#fff}
+.oyun .anlat{font-size:clamp(18px,1.6vw,20px);margin-top:22px;max-width:44ch}
+.oyun .isle{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:32px}
+.gizli{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:5px}
+.kucuk{font-size:16px;margin-top:14px}
+.simge{width:76px;height:76px;border-radius:18px;margin-bottom:22px}
+
+.bir{background:var(--mor);color:#fff;overflow:hidden}
+.bir .ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,4vw,64px);align-items:center}
+.bir .yazi{padding-block:clamp(56px,8vw,112px)}
+.ekranlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);padding-block:clamp(40px,5vw,72px)}
+.ekranlar img{width:100%;height:auto;border-radius:clamp(14px,1.9vw,26px);outline:clamp(3px,.45vw,6px) solid #fff}
+.ekranlar>:nth-child(1){margin-top:clamp(28px,5vw,72px)}
+.ekranlar>:nth-child(2){margin-top:0}
+.ekranlar>:nth-child(3){margin-top:clamp(56px,10vw,144px)}
+
+.hali{background:var(--cini);color:#fff}
+.hali .ic{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(56px,8vw,112px)}
+.kareler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kareler img{width:100%;height:auto}
+.yakinda{font-weight:700;font-size:18px;color:var(--safran)}
+
+.son{background:var(--petrol);color:#fff}
+.son .ic{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center;padding-block:40px}
+.son svg{width:52px;height:auto}
+.son .iz{display:flex;align-items:center;gap:16px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.son a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:5px;overflow-wrap:anywhere}
+
+@media(max-width:820px){
+  .sahne,.bir .ic,.hali .ic{grid-template-columns:minmax(0,1fr)}
+  .logo{max-width:min(330px,78vw)}
+  .sahne{gap:32px}
+  .sahne>.logo{order:-1}
+  .bir .yazi{padding-block:56px 8px}
+  .ekranlar{padding-block:32px 56px}
+  .kareler{order:2;margin-inline:calc(-1*var(--kenar))}
+  .hali .ic{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){.logo svg{transition:none}}
 </style>
 </head>
 <body>
+
+<header class="giris">
+  <div class="ic">
+    <div class="ust">
+      <span class="ad">KamGames</span>
+      <button class="dil" type="button" id="dil"><span lang="tr">English</span><span lang="en">Türkçe</span></button>
+    </div>
+    <div class="sahne">
+      <div>
+        <h1><span lang="tr">Kısa molalara sakin bulmacalar</span><span lang="en">Calm puzzles for short breaks</span></h1>
+        <p class="alt"><span lang="tr">Süre sınırı yok, internet gerekmez. Düşün, dene, bir hamle daha yap.</span><span lang="en">No timers, no internet needed. Think it over, then make one more move.</span></p>
+      </div>
+      <button class="logo" type="button" id="logo" aria-pressed="false">
+        <svg viewBox="16 34 224 188" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M128 98H100C90 98 86 92 82 80L74 56C68 36 42 36 36 58C28 88 22 128 24 162C26 196 48 214 82 214H174C208 214 230 196 232 162C234 128 228 88 220 58C214 36 188 36 182 56L174 80C170 92 166 98 156 98ZM160.5 135.5Q160.5 131.5 164.5 131.5L171.5 131.5Q175.5 131.5 175.5 135.5L175.5 146L186 146Q190 146 190 150L190 157Q190 161 186 161L175.5 161L175.5 171.5Q175.5 175.5 171.5 175.5L164.5 175.5Q160.5 175.5 160.5 171.5L160.5 161L150 161Q146 161 146 157L146 150Q146 146 150 146L160.5 146ZM79 134A9 9 0 1 0 97 134A9 9 0 1 0 79 134ZM79 173A9 9 0 1 0 97 173A9 9 0 1 0 79 173ZM59.5 153.5A9 9 0 1 0 77.5 153.5A9 9 0 1 0 59.5 153.5ZM98.5 153.5A9 9 0 1 0 116.5 153.5A9 9 0 1 0 98.5 153.5ZM114.27 180.7Q128 190.3 141.73 180.7A4 4 0 0 1 146.27 187.3Q128 199.7 109.73 187.3A4 4 0 0 1 114.27 180.7Z"/></svg>
+        <span class="ip yuz"><span lang="tr">Bu bir yüz. <u>Ters çevir</u></span><span lang="en">This is a face. <u>Flip it over</u></span></span>
+        <span class="ip kol"><span lang="tr">Şimdi oyun kolu. <u>Geri çevir</u></span><span lang="en">Now it's a controller. <u>Flip it back</u></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
 <main>
-  <h1>KamGames</h1>
-  <p class="muted">Bağımsız mobil oyunlar · Independent mobile games</p>
-  <div class="card">
-    <h2>ONE MORE – Sayı Bulmacası</h2>
-    <p>Taşları düşür, sürükle, birleştir! Engelleri kır, rekorunu bir hamle daha zorla.<br>
-    <span class="muted">Drop, drag and merge number tiles, smash crystal blocks and beat your record.</span></p>
-    <p><a href="https://play.google.com/store/apps/details?id=com.onemore.numberpuzzle">Google Play</a> ·
-       <a href="https://mmnaydn.github.io/onemore-gizlilik/">Gizlilik Politikası / Privacy Policy</a></p>
-  </div>
-  <div class="card">
-    <h2>Halıdoku</h2>
-    <p>Kirli halıları yıka, eksik ilmekleri sayılardan bul, atölyeni büyüt.<br>
-    <span class="muted">Wash dirty rugs, find the missing knots from the number clues and grow your workshop.</span></p>
-    <p><span class="muted">Google Play'de yakında · Coming soon to Google Play</span> ·
-       <a href="https://mmnaydn.github.io/halidoku-gizlilik/">Gizlilik Politikası / Privacy Policy</a></p>
-  </div>
+  <section class="oyun bir" id="one-more">
+    <div class="ic">
+      <div class="yazi">
+        <img class="simge" src="gorsel/one-more-simge.webp" alt="" width="76" height="76">
+        <h2><span lang="tr">One More: Sayı Birleştirme</span><span lang="en">One More: Number Merge Puzzle</span></h2>
+        <p class="anlat"><span lang="tr">Taşı sütuna düşür, aynı sayıları birleştir: 2+2=4, 4+4=8. Zincir kurdukça puanın katlanır. 128'i geçince kristal engeller düşmeye başlar.</span><span lang="en">Drop a tile into a column and merge matching numbers: 2+2=4, 4+4=8. Chains multiply your score. Once you pass 128, crystal blocks start to fall.</span></p>
+        <div class="isle">
+          <a class="dugme" href="https://play.google.com/store/apps/details?id=com.onemore.numberpuzzle"><svg viewBox="0 0 16 18" aria-hidden="true"><path fill="currentColor" d="M1 1.6v14.8a1 1 0 0 0 1.5.87l12.6-7.4a1 1 0 0 0 0-1.74L2.5 .73A1 1 0 0 0 1 1.6z"/></svg><span lang="tr">Google Play'den indir</span><span lang="en">Get it on Google Play</span></a>
+          <a class="gizli" href="https://mmnaydn.github.io/onemore-gizlilik/"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a>
+        </div>
+        <p class="kucuk"><span lang="tr">Android için ücretsiz. Reklam içerir.</span><span lang="en">Free for Android. Contains ads.</span></p>
+      </div>
+      <div class="ekranlar">
+        <div><img lang="tr" src="gorsel/one-more-engeller-tr.webp" alt="Kozmik temada kristal engeller" width="600" height="1200" loading="lazy"><img lang="en" src="gorsel/one-more-engeller-en.webp" alt="Crystal blocks in the cosmic theme" width="600" height="1200" loading="lazy"></div>
+        <div><img lang="tr" src="gorsel/one-more-birlestir-tr.webp" alt="Oyun tahtasında yan yana iki 32 taşı" width="600" height="1200" loading="lazy"><img lang="en" src="gorsel/one-more-birlestir-en.webp" alt="Two 32 tiles side by side on the board" width="600" height="1200" loading="lazy"></div>
+        <div><img lang="tr" src="gorsel/one-more-temalar-tr.webp" alt="Tema seçme ekranı" width="600" height="1200" loading="lazy"><img lang="en" src="gorsel/one-more-temalar-en.webp" alt="Theme picker" width="600" height="1200" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oyun hali" id="halidoku">
+    <div class="ic">
+      <div class="kareler">
+        <img src="gorsel/halidoku-yika.webp" alt="" width="536" height="536" loading="lazy">
+        <img src="gorsel/halidoku-onar.webp" alt="" width="536" height="536" loading="lazy">
+      </div>
+      <div>
+        <img class="simge" src="gorsel/halidoku-simge.webp" alt="" width="76" height="76" loading="lazy">
+        <h2><span lang="tr">Halıdoku</span><span lang="en">Rugdoku</span></h2>
+        <p class="anlat"><span lang="tr">Kirli halıları yıka, eksik ilmekleri sayılardan bul, atölyeni büyüt.</span><span lang="en">Wash dirty rugs, find the missing knots from the number clues and grow your workshop.</span></p>
+        <div class="isle">
+          <span class="yakinda"><span lang="tr">Yakında Google Play'de</span><span lang="en">Coming soon to Google Play</span></span>
+          <a class="gizli" href="https://mmnaydn.github.io/halidoku-gizlilik/"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="son">
+  <div class="ic">
+    <span class="iz"><img src="gorsel/simge.svg" alt="" width="52" height="45">KamGames</span>
+    <a href="mailto:mumin099@gmail.com"><span lang="tr">Bize yaz: mumin099@gmail.com</span><span lang="en">Write to us: mumin099@gmail.com</span></a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var kok=document.documentElement, dil=document.getElementById('dil'), logo=document.getElementById('logo'), aci=0;
+  var baslik={tr:document.title,en:'KamGames | Calm, clever puzzle games'};
+  function kur(d){ kok.lang=d; document.title=baslik[d]; }
+  var kayit=null; try{ kayit=localStorage.getItem('dil'); }catch(e){}
+  var istek=new URLSearchParams(location.search).get('dil');
+  var ilk=[istek,kayit].find(function(d){ return d==='tr'||d==='en'; });
+  kur(ilk||(/^tr/i.test(navigator.language||'tr')?'tr':'en'));
+  dil.addEventListener('click',function(){
+    var d=kok.lang==='tr'?'en':'tr'; kur(d);
+    try{ localStorage.setItem('dil',d); }catch(e){}
+  });
+  logo.addEventListener('click',function(){
+    aci+=180; logo.style.setProperty('--d',aci+'deg');
+    logo.setAttribute('aria-pressed',String(aci%360!==0));
+  });
+})();
+</script>
 </body>
 </html>
